@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nosso universo ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#09050d;color:#fff1f5;font-family:'Cormorant Garamond',Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
+.script{font-family:'Pinyon Script','Snell Roundhand',cursive;font-weight:400}
+.neb{position:fixed;inset:-20%;background:radial-gradient(40% 35% at 25% 30%,rgba(190,40,110,.3),transparent 70%),radial-gradient(45% 40% at 78% 70%,rgba(110,50,190,.28),transparent 70%),radial-gradient(30% 30% at 60% 20%,rgba(255,160,120,.15),transparent 70%);animation:neb 40s ease-in-out infinite alternate}
+@keyframes neb{to{transform:translate(4%,3%) rotate(8deg) scale(1.1)}}
+canvas{position:fixed;inset:0;width:100%;height:100%}#fx{pointer-events:none;z-index:60}
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;text-align:center;cursor:pointer;gap:1.2rem;transition:opacity 1.6s,transform 1.8s}
+#intro.gone{opacity:0;transform:scale(1.25);pointer-events:none}
+h1{font-size:clamp(58px,12vw,160px);line-height:1.05;background:linear-gradient(100deg,#ff8fb1,#ffe3bd,#ff8fb1);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;padding:0 .2em}
+@keyframes sh{to{background-position:200%}}
+.sub{font-style:italic;font-size:clamp(18px,2vw,26px);color:#ffd2e0;opacity:.85}
+.start{display:grid;justify-items:center;gap:.8rem;margin-top:1.5rem;letter-spacing:.35em;font-size:13px;text-transform:uppercase;color:#ffd7a1}
+.start svg,.hrt svg{display:block}.start svg{width:58px;animation:beat 1.3s infinite;filter:drop-shadow(0 0 18px #ff4f8b)}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.09)}}
+#uni{position:fixed;inset:0;z-index:5;opacity:0;transform:scale(.75);transition:opacity 2.4s,transform 2.8s cubic-bezier(.2,.8,.2,1);cursor:grab}
+#uni.on{opacity:1;transform:none}#uni:active{cursor:grabbing}
+#world{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+#lines{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+#lines path{fill:none;stroke-linecap:round}.b{stroke:rgba(255,190,210,.16);stroke-width:1.5;stroke-dasharray:3 9}
+.h{stroke:#ffd7a1;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease;filter:drop-shadow(0 0 6px #ffb06b)}
+g.on .h{stroke-dashoffset:0}
+.orb{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);cursor:pointer}
+.fl{position:relative;width:100%;height:100%;animation:fl 7s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#1a0a18;box-shadow:0 0 0 2px rgba(255,170,200,.35),0 0 50px rgba(255,90,140,.35);filter:saturate(.6) brightness(.72);transition:transform .6s cubic-bezier(.2,.9,.3,1.3),filter .6s,box-shadow .6s}
+.in video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08)}
+.orb:hover .in{transform:scale(1.16);filter:none}
+.orb.vis .in{filter:none;box-shadow:0 0 0 2px rgba(255,215,161,.85),0 0 60px rgba(255,200,140,.45)}
+.fl::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,150,190,.7);animation:pu 3.2s ease-out infinite;animation-delay:var(--d)}
+.orb.vis .fl::before,.final .fl::before{display:none}
+@keyframes pu{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.lb{position:absolute;left:50%;top:100%;transform:translate(-50%,12px);white-space:nowrap;font-style:italic;font-size:clamp(15px,1.4vw,20px);opacity:0;transition:.4s;pointer-events:none;text-shadow:0 2px 12px #000}
+.orb:hover .lb,.final.on .lb{opacity:1}
+.hrt{width:100%;height:100%;filter:grayscale(1) brightness(.55);opacity:.45;transition:filter 2s,opacity 2s}
+.final.on .hrt{filter:drop-shadow(0 0 34px #ff4f8b);opacity:1;animation:beat 1.3s infinite}
+.shake{animation:shk .5s}@keyframes shk{20%,60%{translate:-8px}40%,80%{translate:8px}}
+.pill{position:fixed;z-index:20;padding:.55em 1.2em;border:1px solid rgba(255,200,215,.25);background:rgba(30,10,30,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:99px;font-size:clamp(14px,1.2vw,18px);letter-spacing:.05em;color:#ffd9e4;cursor:pointer;transition:opacity 1.5s,background .3s;opacity:0;pointer-events:none}
+#hud.on .pill,#hud.on #ttl{opacity:1;pointer-events:auto}.pill:hover{background:rgba(255,100,150,.25)}
+#ttl{position:fixed;z-index:20;top:max(14px,3vh);left:50%;translate:-50% 0;font-size:clamp(28px,3.4vw,46px);opacity:0;transition:opacity 2s 1s;pointer-events:none;color:#ffd9e4;text-shadow:0 0 30px #ff4f8b88}
+#cnt{top:max(16px,3vh);right:max(16px,3vw);cursor:default}#snd{left:max(16px,3vw);bottom:max(18px,3vh)}#auto{right:max(16px,3vw);bottom:max(18px,3vh)}
+#hint{left:50%;translate:-50% 0;bottom:max(18px,3vh);cursor:default;font-style:italic;white-space:nowrap}#hint.off{opacity:0!important}
+#stages{position:fixed;inset:0;z-index:30;pointer-events:none}.stage{pointer-events:auto}
+.stage{position:fixed;inset:0;background:#07030a;overflow:hidden;perspective:1200px}
+.bgv{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover;filter:blur(40px) brightness(.5) saturate(1.5)}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(5,0,8,.8)),linear-gradient(to top,rgba(5,0,8,.85),transparent 42%)}
+.frame{position:absolute;left:50%;top:46%;translate:-50% -50%;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,220,230,.22),0 30px 120px rgba(255,70,130,.38);animation:fin 2.2s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s,opacity 1.5s}
+@keyframes fin{from{scale:1.25;opacity:0;filter:blur(12px)}}
+.frame video{width:100%;height:100%;display:block;object-fit:cover}
+.cap{position:absolute;left:max(24px,5vw);bottom:max(96px,13vh);max-width:min(560px,82vw);pointer-events:none;transition:opacity 1.5s}
+.cap b{display:block;font-weight:500;letter-spacing:.35em;font-size:12px;color:#ffd7a1;animation:up 1s .5s backwards}
+.cap h2{font-size:clamp(42px,6vw,88px);line-height:1.1;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.cap h2 span{display:inline-block;animation:ch .9s backwards}
+@keyframes ch{from{opacity:0;filter:blur(10px);transform:translateY(14px)}}
+.cap p{font-style:italic;font-size:clamp(18px,1.8vw,26px);color:#ffe3ec;text-shadow:0 2px 16px #000;animation:up 1.2s 1.6s backwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.endbox{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:1rem;padding:2rem;opacity:0;pointer-events:none;transition:opacity 2.5s;background:radial-gradient(circle,rgba(120,10,60,.35),#07030a 70%)}
+.endbox svg{width:clamp(90px,14vw,150px);animation:beat 1.3s infinite;filter:drop-shadow(0 0 40px #ff4f8b)}
+.endbox h2{font-size:clamp(56px,10vw,130px);background:linear-gradient(100deg,#ff8fb1,#ffe3bd,#ff8fb1);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;padding:0 .2em}
+.endbox p{max-width:34ch;font-style:italic;font-size:clamp(19px,2vw,28px);color:#ffdbe6;line-height:1.5}
+.again{margin-top:.8rem;position:static;opacity:1;pointer-events:auto}
+.fin.end .endbox{opacity:1;pointer-events:auto}.fin.end .frame,.fin.end .cap{opacity:0}
+#mhud{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .6s}#mhud.on{opacity:1}
+#mhud button{pointer-events:auto;position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,200,215,.3);background:rgba(30,10,30,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#ffe3ec;font-size:26px;cursor:pointer;transition:.3s}
+#mhud button:hover{background:rgba(255,100,150,.35);scale:1.1}
+#x{top:max(16px,3vh);right:max(16px,3vw)}#pv{left:max(12px,2vw);top:50%;translate:0 -50%}#nx{right:max(12px,2vw);top:50%;translate:0 -50%}
+#dots{position:absolute;left:50%;translate:-50% 0;bottom:max(20px,3.4vh);display:flex;gap:clamp(5px,1vw,12px);pointer-events:auto}
+#dots span{font-size:clamp(14px,1.6vw,20px);color:rgba(255,255,255,.25);cursor:pointer;transition:.4s}
+#dots .v{color:#ffd7a1}#dots .c{color:#ff4f8b;scale:1.5;text-shadow:0 0 14px #ff4f8b}#dots .lk{opacity:.4}
+#toast{position:fixed;left:50%;bottom:14vh;translate:-50% 0;z-index:70;opacity:0;transition:opacity .6s;padding:.7em 1.5em;border-radius:99px;background:rgba(40,10,30,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,200,215,.3);font-style:italic;font-size:clamp(16px,1.6vw,22px);pointer-events:none;white-space:nowrap}#toast.show{opacity:1}
+</style></head><body>
+<div class="neb"></div><canvas id="bg"></canvas>
+<div id="uni"><div id="world"><svg id="lines"></svg></div></div>
+<div id="hud"><div id="ttl" class="script">Nosso universo</div><div class="pill" id="cnt">♥ 0 / 9</div>
+<div class="pill" id="snd">♪ som</div><div class="pill" id="auto">▶ deixar o amor guiar</div><div class="pill" id="hint">arraste para explorar · toque numa memória</div></div>
+<div id="stages"></div>
+<div id="mhud"><button id="x" aria-label="Fechar">✕</button><button id="pv" aria-label="Anterior">‹</button><button id="nx" aria-label="Próxima">›</button><div id="dots"></div></div>
+<div id="intro"><h1 class="script">Nosso universo</h1><div class="sub">cada memória é uma estrela — vem acender todas</div>
+<div class="start"><svg viewBox="0 0 32 29"><use href="#heart"/></svg>toque para começar<span style="opacity:.6;letter-spacing:.15em;font-size:11px">use fones · som ligado</span></div></div>
+<canvas id="fx"></canvas><div id="toast"></div><audio id="au" src="media/musica.mp3" loop preload="auto"></audio>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9ab8"/><stop offset="1" stop-color="#d81b60"/></linearGradient>
+<path id="heart" fill="url(#g)" d="M16 28C5 20 1 14 1 8.5 1 4.5 4 1.5 8 1.5c3.2 0 6 1.9 8 4.7 2-2.8 4.8-4.7 8-4.7 4 0 7 3 7 7 0 5.5-4 11.5-15 19.5z"/></defs></svg>
+<script>
+/* ===== EDITE AQUI: títulos e frases de cada memória (na ordem do heart) ===== */
+const FINAL={t:"Eu te amo",d:"Obrigado por cada momento. Esse universo é todo seu — e eu quero seguir criando mais estrelas com você."};
+const M=[
+ ["m1","O começo de tudo","Algumas lembranças a gente guarda sem querer."],
+ ["m2","Do seu jeito","Seu sorriso muda o ritmo de qualquer dia."],
+ ["m3","Leve","Contigo até o comum vira especial."],
+ ["m4","Um segundo","Tão curto, e eu lembro de tudo."],
+ ["m5","A gente","Nossa melhor versão é quando estamos juntos."],
+ ["m6","Rindo à toa","Minha risada favorita é a que é sua."],
+ ["m7","Pequenos instantes","É neles que mora o que importa."],
+ ["m8","Meu lugar favorito","É do seu lado."],
+ ["m9","Sem pressa","Eu escolheria você em todos os universos."],
+ ["ultimo","A última estrela","Tem uma que guarda tudo isso."]
+].map(a=>({f:a[0],t:a[1],d:a[2]}));
+/* ========================================================================== */
+const $=s=>document.querySelector(s),HEART='<svg viewBox="0 0 32 29"><use href="#heart"/></svg>';
+let W,H,u,S,pts=[],cam={x:0,y:0,vx:0,vy:0},par={x:0,y:0,tx:0,ty:0},drag=null,cur=-1,stage=null,busy=false,auto=false,tm,awoke=false;
+const bg=$('#bg'),fx=$('#fx'),bc=bg.getContext('2d'),fc=fx.getContext('2d'),world=$('#world'),au=$('#au'),vis=new Set(),orbs=[],segs=[];
+const unlocked=()=>M.slice(0,9).every((_,i)=>vis.has(i)),firstUn=()=>M.slice(0,9).findIndex((_,i)=>!vis.has(i));
+const nextIdx=i=>i<8?i+1:i==8?(unlocked()?9:firstUn()):0,prevIdx=i=>i==0?8:i==9?8:i-1;
+/* partículas + estrelas */
+const stars=Array.from({length:230},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.9+.1,p:Math.random()*6.28})),ps=[];let shoot=null;
+function burst(x,y,n=20){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*6,r=Math.random();ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:0,m:70+Math.random()*60,s:10+Math.random()*18,r:Math.random()*6,vr:(Math.random()-.5)*.1,c:r<.3?'#ffd7a1':r<.65?'#ff7aa6':'#ff3d7f',g:.06})}}
+function rise(){const r=Math.random();ps.push({x:Math.random()*W,y:H+20,vx:(Math.random()-.5)*.8,vy:-1.2-Math.random()*2.2,l:0,m:300,s:12+Math.random()*26,r:0,vr:(Math.random()-.5)*.02,c:r<.3?'#ffd7a1':'#ff5f93',g:0})}
+function loop(t){
+ if(!drag){cam.x+=cam.vx;cam.y+=cam.vy;cam.vx*=.93;cam.vy*=.93;clampCam()}
+ par.x+=(par.tx-par.x)*.05;par.y+=(par.ty-par.y)*.05;
+ world.style.transform=`translate3d(${W/2+cam.x+par.x}px,${H/2+cam.y+par.y}px,0)`;
+ bc.clearRect(0,0,W,H);
+ for(const s of stars){const x=((s.x*W+cam.x*s.z*.4)%W+W)%W,y=((s.y*H+cam.y*s.z*.4)%H+H)%H;bc.globalAlpha=s.z*(.3+.7*Math.abs(Math.sin(t/1300*s.z+s.p)));bc.fillStyle=s.z>.8?'#ffd9e4':'#fff';bc.beginPath();bc.arc(x,y,s.z*1.5,0,6.28);bc.fill()}
+ if(!shoot&&Math.random()<.003)shoot={x:Math.random()*W*.8,y:Math.random()*H*.4,l:0};
+ if(shoot){const s=shoot;bc.globalAlpha=1-s.l/45;bc.strokeStyle='#ffe3ec';bc.lineWidth=2;bc.beginPath();bc.moveTo(s.x,s.y);bc.lineTo(s.x-70,s.y-30);bc.stroke();s.x+=14;s.y+=6;if(++s.l>45)shoot=null}
+ fc.clearRect(0,0,W,H);fc.textAlign='center';fc.textBaseline='middle';
+ for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.r+=p.vr;if(++p.l>p.m){ps.splice(i,1);continue}
+  fc.globalAlpha=Math.min(1,(1-p.l/p.m)*1.6);fc.fillStyle=p.c;fc.font=p.s+'px serif';fc.save();fc.translate(p.x,p.y);fc.rotate(Math.sin(p.r)*.5);fc.fillText('♥',0,0);fc.restore()}
+ if(ps.length>500)ps.splice(0,50);requestAnimationFrame(loop)}
+/* universo em formato de coração */
+function build(){
+ for(let i=0;i<9;i++){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<path class="b"/><path class="h" pathLength="1"/>';$('#lines').appendChild(g);segs.push(g)}
+ M.forEach((m,i)=>{const o=document.createElement('div');o.className='orb'+(i==9?' final':'');o.dataset.i=i;o.style.setProperty('--d',(-i*.9)+'s');
+  o.innerHTML=i<9?`<div class="fl"><div class="in"><video src="media/${m.f}.mp4" muted loop playsinline autoplay preload="auto"></video></div></div><span class="lb">${m.t}</span>`:`<div class="fl"><div class="hrt">${HEART}</div></div><span class="lb script" style="font-size:clamp(22px,2.4vw,34px)">a última estrela</span>`;
+  world.appendChild(o);orbs.push(o);
+  const dots=$('#dots'),d=document.createElement('span');d.textContent='♥';d.onclick=e=>{if(i==cur||busy)return;if(i==9&&!unlocked())return toast('Acenda as outras estrelas primeiro ♥');const r=d.getBoundingClientRect();show(i,{x:r.left+r.width/2,y:r.top})};dots.appendChild(d)});
+}
+function layout(){W=innerWidth;H=innerHeight;const r=Math.min(devicePixelRatio||1,2);[bg,fx].forEach(c=>{c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0)});
+ u=Math.max(20,Math.min(W,H*1.1)/24);S=Math.max(86,Math.min(u*4.2,185));world.style.setProperty('--s',S+'px');
+ for(let i=0;i<9;i++){const t=Math.PI*2*(i+.5)/9;pts[i]=[16*Math.sin(t)**3*u,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*u]}
+ pts[9]=[0,2.2*u];orbs.forEach((o,i)=>{o.style.left=pts[i][0]+'px';o.style.top=pts[i][1]+'px'});orbs[9].style.setProperty('--s',S*1.25+'px');
+ segs.forEach((g,i)=>{const a=pts[i],b=pts[(i+1)%9],d=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;g.children[0].setAttribute('d',d);g.children[1].setAttribute('d',d)});
+ if(!layout.done){cam.y=-2.2*u;layout.done=1}clampCam();stage&&stage._fit()}
+function clampCam(){let lx=W/2-60-16*u-S/2,ly=H/2-60-17*u-S/2,hy=60-H/2+12*u+S/2;if(lx>0)lx=0;cam.x=Math.max(lx,Math.min(-lx,cam.x));if(ly>hy)ly=hy=-2.2*u;cam.y=Math.max(ly,Math.min(hy,cam.y))}
+function refresh(){orbs.forEach((o,i)=>o.classList.toggle('vis',vis.has(i)));segs.forEach((g,i)=>g.classList.toggle('on',vis.has(i)&&vis.has((i+1)%9)));
+ $('#cnt').textContent=`♥ ${[...vis].filter(i=>i<9).length} / 9`;orbs[9].classList.toggle('on',unlocked());
+ [...$('#dots').children].forEach((d,i)=>{d.className=(vis.has(i)?'v ':'')+(i==cur?'c ':'')+(i==9&&!unlocked()?'lk':'')})}
+/* arrastar */
+$('#uni').addEventListener('pointerdown',e=>{drag={lx:e.clientX,ly:e.clientY,moved:0,tg:e.target.closest('.orb')};cam.vx=cam.vy=0});
+addEventListener('pointermove',e=>{par.tx=-(e.clientX/W-.5)*30;par.ty=-(e.clientY/H-.5)*30;if(!drag)return;const dx=e.clientX-drag.lx,dy=e.clientY-drag.ly;drag.lx=e.clientX;drag.ly=e.clientY;drag.moved+=Math.abs(dx)+Math.abs(dy);cam.x+=dx;cam.y+=dy;cam.vx=dx;cam.vy=dy;clampCam()});
+addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(d.moved<8&&d.tg)pick(+d.tg.dataset.i)});
+$('#uni').addEventListener('wheel',e=>{cam.x-=e.deltaX;cam.y-=e.deltaY;clampCam()},{passive:true});
+function pick(i){if(i==9&&!unlocked()){orbs[9].classList.remove('shake');void orbs[9].offsetWidth;orbs[9].classList.add('shake');return toast(`Faltam ${9-[...vis].filter(i=>i<9).length} estrelas para acender ♥`)}
+ const r=orbs[i].getBoundingClientRect();$('#hint').classList.add('off');show(i,{x:r.left+r.width/2,y:r.top+r.height/2})}
+/* cena de memória */
+function mkStage(i){const m=M[i],el=document.createElement('div'),fin=i==9;el.className='stage'+(fin?' fin':'');
+ el.innerHTML=`<video class="bgv" src="media/${m.f}.mp4" muted ${fin?'':'loop'} playsinline autoplay></video><div class="shade"></div><div class="frame"><video class="mv" src="media/${m.f}.mp4" ${fin?'':'loop'} playsinline autoplay></video></div>
+ <div class="cap"><b>${fin?'A ÚLTIMA ESTRELA':'MEMÓRIA '+String(i+1).padStart(2,'0')}</b><h2 class="script">${[...m.t].map((c,k)=>`<span style="animation-delay:${.7+k*.045}s">${c==' '?'&nbsp;':c}</span>`).join('')}</h2><p>${m.d}</p></div>
+ ${fin?`<div class="endbox">${HEART}<h2 class="script">${FINAL.t}</h2><p>${FINAL.d}</p><div class="pill again">rever nosso universo</div></div>`:''}`;
+ const fr=el.querySelector('.frame'),mv=el.querySelector('.mv'),bv=el.querySelector('.bgv');mv.muted=true;
+ el._fit=()=>{const a=mv.videoWidth||9,b=mv.videoHeight||16,k=Math.min(W*.92/a,H*(W<700?.7:.78)/b);fr.style.width=a*k+'px';fr.style.height=b*k+'px'};
+ el._fit();mv.onloadedmetadata=el._fit;[mv,bv].forEach(v=>v.play().catch(()=>{}));
+ let sx,sy;el.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};
+ el.onpointerup=e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1,{x:dx<0?W:0,y:H/2});else if(Math.abs(dx)<8&&e.target.closest('.frame'))burst(e.clientX,e.clientY,14)};
+ el.onpointermove=e=>{if(e.pointerType=='touch')return;fr.style.transform=`rotateX(${(e.clientY/H-.5)*-8}deg) rotateY(${(e.clientX/W-.5)*10}deg)`};
+ if(fin){mv.onended=()=>{el.classList.add('end');fade(.8,3500);el._r=setInterval(rise,200)};el.querySelector('.again').onclick=close}
+ return el}
+function kill(el){if(el){clearInterval(el._r);el.remove()}}
+function show(i,o){if(busy)return;busy=true;clearTimeout(tm);const prev=stage,el=mkStage(i);stage=el;$('#stages').appendChild(el);cur=i;vis.add(i);refresh();
+ $('#mhud').classList.add('on');fade(i==9?.22:.8,2500);burst(o.x,o.y,28);
+ const R=Math.hypot(W,H),a=el.animate([{clipPath:`circle(0px at ${o.x}px ${o.y}px)`},{clipPath:`circle(${R}px at ${o.x}px ${o.y}px)`}],{duration:1150,easing:'cubic-bezier(.65,0,.15,1)'});
+ el.style.clipPath=`circle(0px at ${o.x}px ${o.y}px)`;
+ a.onfinish=()=>{el.style.clipPath='';kill(prev);busy=false};
+ if(auto&&i<9)tm=setTimeout(()=>go(1,{x:W-50,y:H/2}),5400)}
+function go(d,o){if(busy||cur<0)return;const t=d>0?nextIdx(cur):prevIdx(cur);if(t<0)return;show(t,o)}
+function close(){if(busy||!stage)return;busy=true;clearTimeout(tm);auto=false;$('#auto').textContent='▶ deixar o amor guiar';
+ const r=orbs[cur].getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,el=stage,R=Math.hypot(W,H);$('#mhud').classList.remove('on');fade(.8,2500);
+ const a=el.animate([{clipPath:`circle(${R}px at ${x}px ${y}px)`},{clipPath:`circle(0px at ${x}px ${y}px)`}],{duration:1000,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+ a.onfinish=()=>{kill(el);stage=null;cur=-1;busy=false;refresh();burst(x,y,22);
+  if(unlocked()&&!awoke){awoke=true;setTimeout(()=>{const f=orbs[9].getBoundingClientRect();burst(f.left+f.width/2,f.top+f.height/2,60);toast('A última estrela acordou ♥ toque nela')},500)}}}
+/* utilidades */
+let fadeT;function fade(to,ms=1500){clearInterval(fadeT);const f=au.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);au.volume=Math.max(0,Math.min(1,f+(to-f)*k));if(k==1)clearInterval(fadeT)},50)}
+let toastT;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+$('#x').onclick=close;
+$('#nx').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(1,{x:r.left+26,y:r.top+26})};
+$('#pv').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(-1,{x:r.left+26,y:r.top+26})};
+$('#snd').onclick=e=>{au.muted=!au.muted;e.currentTarget.textContent=au.muted?'♪ mudo':'♪ som'};
+$('#auto').onclick=e=>{if(auto){auto=false;clearTimeout(tm);e.currentTarget.textContent='▶ deixar o amor guiar';return}
+ auto=true;e.currentTarget.textContent='❚❚ parar';$('#hint').classList.add('off');const i=firstUn(),r=e.currentTarget.getBoundingClientRect();show(i<0?0:i,{x:r.left+r.width/2,y:r.top})};
+addEventListener('keydown',e=>{if(e.key=='Escape')close();if(e.key=='ArrowRight')go(1,{x:W,y:H/2});if(e.key=='ArrowLeft')go(-1,{x:0,y:H/2})});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layout,120)});
+$('#intro').onclick=()=>{au.volume=0;au.play().catch(()=>{});fade(.8,5000);$('#intro').classList.add('gone');$('#uni').classList.add('on');$('#hud').classList.add('on');burst(W/2,H/2,40)};
+build();layout();refresh();requestAnimationFrame(loop);
+</script></body></html>
